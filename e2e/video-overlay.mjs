@@ -47,8 +47,8 @@ const chromePath = process.env.PRISM_E2E_CHROME_PATH;
 let context;
 
 const frames = (page) => page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-const overlay = (scope) => scope.locator('[data-prism-video-button] .wrap.show');
-const menu = (scope) => scope.locator('[data-prism-video-button] .menu.open');
+const overlay = (scope) => scope.locator('[data-crazy-diamond-video-button] .wrap.show');
+const menu = (scope) => scope.locator('[data-crazy-diamond-video-button] .menu.open');
 const show = async (scope, id) => {
   await scope.locator(id).hover();
   await overlay(scope).waitFor();
@@ -67,9 +67,9 @@ try {
   const feed = `${site.origin}/feed`;
   await page.goto(feed);
   await show(page, '#first');
-  await overlay(page).getByRole('button', { name: 'Hide Prism for this video' }).press('Enter');
+  await overlay(page).getByRole('button', { name: 'Hide Crazy Diamond for this video' }).press('Enter');
   await overlay(page).waitFor({ state: 'hidden' });
-  assert.equal(await page.locator('[data-prism-video-button] .wrap[inert]').count(), 1);
+  assert.equal(await page.locator('[data-crazy-diamond-video-button] .wrap[inert]').count(), 1);
 
   // Replace the post and change its video URL, as feeds do when quality changes.
   await page.locator('#first').evaluate((video) => {
@@ -144,7 +144,7 @@ try {
   const bounds = await menu(page).boundingBox();
   assert.ok(bounds.x >= 7 && bounds.x + bounds.width <= 253 && bounds.y >= 7);
   assert.ok(bounds.y + bounds.height <= (await overlay(page).boundingBox()).y);
-  await overlay(page).getByRole('button', { name: 'Hide Prism for this video' }).click();
+  await overlay(page).getByRole('button', { name: 'Hide Crazy Diamond for this video' }).click();
   await overlay(page).waitFor({ state: 'hidden' });
   await page.mouse.move(90, 242);
   await frames(page);
@@ -181,7 +181,7 @@ try {
   await show(page, '#first');
   await overlay(page).getByRole('button', { name: 'Download' }).click();
   await menu(page).getByText('Finding qualities…').waitFor();
-  await overlay(page).getByRole('button', { name: 'Hide Prism for this video' }).click();
+  await overlay(page).getByRole('button', { name: 'Hide Crazy Diamond for this video' }).click();
   await show(page, '#second');
   await overlay(page).getByRole('button', { name: 'Download' }).click();
   await finishProbe('/posts/second', 'Second post result');

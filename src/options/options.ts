@@ -1,6 +1,7 @@
 import { localizeDocument, t } from '../shared/i18n';
 import { api, sendInternal } from '../shared/api';
-import { prismMark } from '../shared/icons';
+import { diamondMark } from '../shared/icons';
+import type { ActionResult, ConnectionInfo } from '../shared/messages';
 import type { CaptureSettings } from '../shared/protocol';
 import { DEFAULT_SETTINGS, STATE_KEY, type StoredState, normalizeState } from '../shared/settings';
 
@@ -10,7 +11,7 @@ const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as 
 const form = $<HTMLFormElement>('form');
 const status = $<HTMLSpanElement>('status');
 
-$('mark').innerHTML = prismMark(40);
+$('mark').innerHTML = diamondMark(40);
 
 function setStatus(text: string, kind: '' | 'ok' | 'bad' = ''): void {
   status.textContent = text;
@@ -28,6 +29,7 @@ function fill(s: CaptureSettings, st?: StoredState): void {
   $<HTMLTextAreaElement>('excludedSites').value = s.excludedSites.join('\n');
   $<HTMLTextAreaElement>('videoSites').value = s.videoSites.join('\n');
   if (st) {
+    $<HTMLInputElement>('autoStart').checked = st.autoStart;
     $('source-line').textContent =
       st.settingsSource === 'app'
         ? t('localOverridesApp', st.appVersion ? ` (v${st.appVersion})` : '')
@@ -79,4 +81,36 @@ $('sync').addEventListener('click', async () => {
   } else setStatus(t('syncFailed', r?.error ?? t('noAnswer')), 'bad');
 });
 
+$('autoStart').addEventListener('change', async () => {
+  const box = $<HTMLInputElement>('autoStart');
+  const r = await sendInternal<ActionResult>({ kind: 'setAutoStart', autoStart: box.checked });
+  if (!r?.ok) box.checked = !box.checked;
+});
+
+/** The app's state, and the button that starts it or shows its window. */
+function showConnection(c: ConnectionInfo | undefined): void {
+  const on = c?.state === 'connected';
+  const missing = c?.state === 'host_missing';
+  $('conn').textContent = on
+    ? `${t('connected')}${c.appVersion ? ` · v${c.appVersion}` : ''}`
+    : missing
+      ? `${t('integrationMissing')}. ${t('repairHint')}`
+      : t('notRunning');
+  $('start').textContent = on ? t('openPrism') : t('startPrism');
+  $<HTMLButtonElement>('start').disabled = missing;
+}
+
+const refreshConnection = async () => showConnection(await sendInternal<ConnectionInfo>({ kind: 'refreshStatus' }));
+
+$('start').addEventListener('click', async () => {
+  const b = $<HTMLButtonElement>('start');
+  b.disabled = true;
+  $('conn').textContent = t('starting');
+  const r = await sendInternal<ActionResult>({ kind: 'openApp', page: 'main' });
+  b.disabled = false;
+  await refreshConnection();
+  if (!r?.ok) $('conn').textContent = r?.error ?? t('somethingWentWrong');
+});
+
+void refreshConnection();
 void load();

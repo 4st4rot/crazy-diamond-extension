@@ -103,7 +103,7 @@ export function initMenus(): void {
       try {
         await handleMenuClick(info, tab);
       } catch (e) {
-        console.warn('[prism] context menu action failed', e);
+        console.warn('[crazy-diamond] context menu action failed', e);
         showUnreachable(true, (e as Error).message);
       }
     })();

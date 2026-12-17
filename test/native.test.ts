@@ -50,13 +50,13 @@ beforeEach(() => {
 
 describe('NativeClient', () => {
   it('sends an envelope with id/type/noLaunch over one long-lived port and correlates replies', async () => {
-    const c = new NativeClient('dev.prism.host');
+    const c = new NativeClient('io.github.sxdot.crazy_diamond');
     const [a, b] = await Promise.all([
       c.request({ type: 'status' }, { noLaunch: true }),
       c.request({ type: 'open', page: 'main' }),
     ]);
     expect(chromeMock.runtime.connectNative).toHaveBeenCalledTimes(1);
-    expect(chromeMock.runtime.connectNative).toHaveBeenCalledWith('dev.prism.host');
+    expect(chromeMock.runtime.connectNative).toHaveBeenCalledWith('io.github.sxdot.crazy_diamond');
     const [m1, m2] = ports[0]!.posted;
     expect(m1).toMatchObject({ type: 'status', noLaunch: true });
     expect(typeof m1!.id).toBe('string');
@@ -93,6 +93,27 @@ describe('NativeClient', () => {
     nextBehavior = null;
     await c.request({ type: 'status' });
     expect(chromeMock.runtime.connectNative).toHaveBeenCalledTimes(2);
+  });
+
+  it('asks the launch setting, which an explicit start overrides', async () => {
+    const c = new NativeClient();
+    let auto = false;
+    c.setLaunchPolicy(async () => auto);
+    await c.request({ type: 'status' });
+    await c.request({ type: 'open', page: 'main' }, { launch: true });
+    auto = true;
+    await c.request({ type: 'status' });
+    await c.request({ type: 'status' }, { noLaunch: true });
+    expect(ports[0]!.posted.map((m) => m.noLaunch)).toEqual([true, undefined, undefined, true]);
+  });
+
+  it('refuses an app that is not Crazy Diamond', async () => {
+    let name = 'Prism';
+    nextBehavior = (m, p) => queueMicrotask(() => p.onMessage.fire({ id: m.id, ok: true, app: { name, version: '1' } }));
+    const c = new NativeClient();
+    await expect(c.request({ type: 'status' })).rejects.toMatchObject({ code: 'wrong_app' });
+    name = 'Crazy Diamond';
+    await expect(c.request({ type: 'status' })).resolves.toMatchObject({ ok: true });
   });
 
   it('times out', async () => {

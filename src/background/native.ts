@@ -1,7 +1,7 @@
 import { api } from '../shared/api';
 import { Correlator, NativeError, classifyDisconnect } from '../shared/correlator';
 import type { AppRequest, ReplyMap } from '../shared/protocol';
-import { NATIVE_HOST_NAME } from '../shared/protocol';
+import { APP_NAME, NATIVE_HOST_NAME } from '../shared/protocol';
 
 type AnyReply = { id?: string | number; ok?: boolean; error?: { code?: string; message?: string } } & Record<string, unknown>;
 
@@ -9,6 +9,8 @@ export interface RequestOptions {
   timeoutMs?: number;
   /** Ask the host not to launch the app when it isn't running. */
   noLaunch?: boolean;
+  /** The user asked for the app itself (Start / Open): launch it whatever the setting says. */
+  launch?: boolean;
 }
 
 type Listener = (ok: boolean, err?: NativeError, reply?: AnyReply) => void;
@@ -28,12 +30,18 @@ export class NativeClient {
   private hostMissingUntil = 0;
   private lastMissingError: NativeError | null = null;
   private listeners: Listener[] = [];
+  private mayLaunch: (() => Promise<boolean>) | undefined;
 
   constructor(private readonly hostName = NATIVE_HOST_NAME) {}
 
   /** Observes every completed request (used for the connection indicator). */
   onResult(l: Listener): void {
     this.listeners.push(l);
+  }
+
+  /** Decides whether a request may start the app (the "Start Crazy Diamond" setting). */
+  setLaunchPolicy(p: () => Promise<boolean>): void {
+    this.mayLaunch = p;
   }
 
   get connected(): boolean {
@@ -55,7 +63,7 @@ export class NativeClient {
     const port = api.runtime.connectNative(this.hostName);
     this.port = port;
     port.onMessage.addListener((msg: AnyReply) => {
-      if (!this.corr.resolve(msg)) console.debug('[prism] unmatched native reply', msg);
+      if (!this.corr.resolve(msg)) console.debug('[crazy-diamond] unmatched native reply', msg);
     });
     port.onDisconnect.addListener((p: chrome.runtime.Port & { error?: { message?: string } }) => {
       const message = p.error?.message ?? api.runtime.lastError?.message ?? 'native host disconnected';
@@ -88,7 +96,8 @@ export class NativeClient {
   ): Promise<ReplyMap[K]> {
     const timeoutMs = opts.timeoutMs ?? 3000;
     const id = this.corr.nextId();
-    const envelope = { ...msg, id, ...(opts.noLaunch ? { noLaunch: true } : {}) };
+    const noLaunch = opts.noLaunch || (!opts.launch && !!this.mayLaunch && !(await this.mayLaunch()));
+    const envelope = { ...msg, id, ...(noLaunch ? { noLaunch: true } : {}) };
     try {
       if (Date.now() < this.hostMissingUntil && this.lastMissingError) throw this.lastMissingError;
       let reply: AnyReply;
@@ -103,6 +112,8 @@ export class NativeClient {
       if (reply.ok === false) {
         throw new NativeError(reply.error?.code ?? 'app_error', reply.error?.message ?? 'request failed');
       }
+      const name = (reply.app as { name?: string } | undefined)?.name;
+      if (name !== undefined && name !== APP_NAME) throw new NativeError('wrong_app', `${name} answered instead of ${APP_NAME}`);
       this.emit(true, undefined, reply);
       return reply as unknown as ReplyMap[K];
     } catch (e) {

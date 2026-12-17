@@ -115,6 +115,8 @@ export interface StoredState {
   settings: CaptureSettings;
   /** Popup toggle: temporarily pause capture (local only). */
   paused: boolean;
+  /** Start Crazy Diamond when something is sent to it and it isn't running (this browser only). */
+  autoStart: boolean;
   /** `app`: settings follow the app (refreshed on every hello); `local`: user edited them in Options. */
   settingsSource: 'app' | 'local';
   appVersion?: string;
@@ -123,7 +125,7 @@ export interface StoredState {
 export const STATE_KEY = 'prism.state';
 
 export function defaultState(): StoredState {
-  return { settings: { ...DEFAULT_SETTINGS }, paused: false, settingsSource: 'app' };
+  return { settings: { ...DEFAULT_SETTINGS }, paused: false, autoStart: true, settingsSource: 'app' };
 }
 
 export function normalizeState(raw: unknown): StoredState {
@@ -133,6 +135,7 @@ export function normalizeState(raw: unknown): StoredState {
   return {
     settings: normalizeSettings(r.settings),
     paused: typeof r.paused === 'boolean' ? r.paused : d.paused,
+    autoStart: typeof r.autoStart === 'boolean' ? r.autoStart : d.autoStart,
     settingsSource: r.settingsSource === 'local' ? 'local' : 'app',
     ...(typeof r.appVersion === 'string' ? { appVersion: r.appVersion } : {}),
   };

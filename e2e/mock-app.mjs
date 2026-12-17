@@ -32,9 +32,9 @@ export const MOCK_VARIANTS = [
 function reply(msg) {
   switch (msg.type) {
     case 'hello':
-      return { ok: true, app: { name: 'Prism', version: '0.0.0-mock' }, protocol: 1, settings: MOCK_SETTINGS };
+      return { ok: true, app: { name: 'Crazy Diamond', version: '0.0.0-mock' }, protocol: 1, settings: MOCK_SETTINGS };
     case 'status':
-      return { ok: true, app: { name: 'Prism', version: '0.0.0-mock' }, captureEnabled: true };
+      return { ok: true, app: { name: 'Crazy Diamond', version: '0.0.0-mock' }, captureEnabled: true };
     case 'download':
       return { ok: true, accepted: true, downloadId: randomBytes(4).toString('hex') };
     case 'batch':
@@ -94,7 +94,7 @@ export async function startMockApp(dataDir) {
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const port = server.address().port;
   mkdirSync(dataDir, { recursive: true });
-  const ipcFile = join(dataDir, 'ipc.json');
+  const ipcFile = join(dataDir, 'crazy-diamond-ipc.json');
   writeFileSync(ipcFile, JSON.stringify({ port, token, pid: process.pid, version: '0.0.0-mock' }));
   return {
     port,

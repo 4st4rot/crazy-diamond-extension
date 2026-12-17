@@ -1,6 +1,6 @@
 import { setDocumentLanguage, t } from '../shared/i18n';
 import { api, sendInternal } from '../shared/api';
-import { icons, prismMark } from '../shared/icons';
+import { icons, diamondMark } from '../shared/icons';
 import { type MediaItem, type StreamFamily, groupStreams, humanSize, variantLabel } from '../shared/media';
 import type { ActionResult, ConnectionInfo, PopupState } from '../shared/messages';
 import type { BatchKind } from '../shared/protocol';
@@ -39,16 +39,16 @@ function chip(c: ConnectionInfo): string {
   return `<span class="chip bad" id="conn" data-state="${c.state}"><span class="dot"></span>${t('notConnected')}</span>`;
 }
 
-function alertCard(c: ConnectionInfo): string {
+function alertCard(c: ConnectionInfo, autoStart: boolean): string {
   if (c.state === 'connected' || c.state === 'unknown') return '';
   const missing = c.state === 'host_missing';
   const title = missing ? t('integrationMissing') : t('prismUnreachable');
   const hint = missing
     ? t('repairHint')
-    : t('startOrRepairHint');
+    : t(autoStart ? 'startsByItselfHint' : 'startOrRepairHint');
   return `<section class="alert glass" id="fix">
     <span class="ic">${icons.alert(18)}</span><b>${title}</b>
-    <p>${hint}${c.error ? `<br><span class="small">${esc(t('details', c.error))}</span>` : ''}</p>
+    <p>${hint}${c.error && c.errorCode !== 'app_not_running' ? `<br><span class="small">${esc(t('details', c.error))}</span>` : ''}</p>
     <div class="actions">
       ${missing ? '' : `<button class="btn primary" data-act="launch">${icons.external(14)}${t('startPrism')}</button>`}
       <button class="btn" data-act="retry">${icons.refresh(14)}${t('retry')}</button>
@@ -104,11 +104,11 @@ function render(): void {
   const capturing = st.settings.captureEnabled && !st.paused;
   app.innerHTML = `
     <header class="top">
-      <span class="tile">${prismMark(24)}</span>
-      <div class="brand"><b>Prism</b><span class="muted">${t('downloadManager')}</span></div>
+      <span class="tile">${diamondMark(24)}</span>
+      <div class="brand"><b>Crazy Diamond</b><span class="muted">${t('downloadManager')}</span></div>
       ${chip(connection)}
     </header>
-    ${alertCard(connection)}
+    ${alertCard(connection, st.autoStart)}
     <section class="row glass">
       <div class="tx"><b>${t('captureDownloads')}</b><span>${
         !st.settings.captureEnabled ? t('disabledInSettings') : st.paused ? t('capturePaused') : t('matchingOpenInPrism')
@@ -117,6 +117,10 @@ function render(): void {
         st.settings.captureEnabled ? '' : 'disabled'
       } aria-label="${t('captureDownloads')}"><span></span></label>
     </section>
+    <section class="row glass">
+      <div class="tx"><b>${t('autoStart')}</b><span>${t(st.autoStart ? 'autoStartOn' : 'autoStartOff')}</span></div>
+      <label class="switch"><input type="checkbox" id="autoStart" ${st.autoStart ? 'checked' : ''} aria-label="${t('autoStart')}"><span></span></label>
+    </section>
     <section class="section glass" id="media-section">${mediaSection(media)}</section>
     <section class="grab">
       <button class="btn" data-act="collect" data-mode="links">${icons.link(18)}${t('allLinks')}</button>
@@ -124,7 +128,7 @@ function render(): void {
       <button class="btn" data-act="collect" data-mode="videos">${icons.film(18)}${t('allVideos')}</button>
     </section>
     <footer class="foot">
-      <button class="btn ghost" data-act="open">${prismMark(16)}${t('openPrism')}</button>
+      <button class="btn ghost" data-act="open">${diamondMark(16)}${t('openPrism')}</button>
       <span class="spacer"></span>
       <button class="btn ghost icon" data-act="options" title="${t('options')}" aria-label="${t('options')}">${icons.gear(16)}</button>
     </footer>`;
@@ -226,6 +230,11 @@ app.addEventListener('change', async (e) => {
   if (t instanceof HTMLSelectElement && t.dataset.fam) {
     chosen.set(t.dataset.fam, t.value);
     renderMedia();
+    return;
+  }
+  if (t.id === 'autoStart') {
+    await sendInternal({ kind: 'setAutoStart', autoStart: t.checked });
+    await load();
     return;
   }
   if (t.id === 'capture') {

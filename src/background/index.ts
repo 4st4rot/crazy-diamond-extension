@@ -33,6 +33,7 @@ native.onResult((ok, err, reply) => {
   }
 });
 onConnectionChange(reflectConnection);
+native.setLaunchPolicy(async () => (await getState()).autoStart);
 
 initRequestTracking();
 initSniffer();
@@ -65,7 +66,7 @@ async function hello(noLaunch = true, forceSettings = false): Promise<void> {
 }
 
 function helloQuietly(): void {
-  hello().catch((e: NativeError) => console.debug('[prism] hello failed:', e.code, e.message));
+  hello().catch((e: NativeError) => console.debug('[crazy-diamond] hello failed:', e.code, e.message));
 }
 
 api.runtime.onInstalled.addListener(() => {
@@ -76,9 +77,9 @@ api.runtime.onStartup.addListener(() => {
   void createMenus();
   helloQuietly();
 });
-api.alarms?.create('prism-watchdog', { periodInMinutes: 1 });
+api.alarms?.create('crazy-diamond-watchdog', { periodInMinutes: 1 });
 api.alarms?.onAlarm.addListener((a) => {
-  if (a.name === 'prism-watchdog') helloQuietly();
+  if (a.name === 'crazy-diamond-watchdog') helloQuietly();
 });
 // Worker (re)start: open the port right away so the first capture is warm.
 helloQuietly();
@@ -124,8 +125,10 @@ async function handle(msg: InternalMessage, sender: chrome.runtime.MessageSender
     case 'setPaused':
       await updateState({ paused: msg.paused });
       return { ok: true };
+    case 'setAutoStart':
+      return { ok: true, state: await updateState({ autoStart: msg.autoStart }) };
     case 'openApp':
-      await native.request({ type: 'open', page: msg.page ?? 'main' }, { timeoutMs: 12000 });
+      await native.request({ type: 'open', page: msg.page ?? 'main' }, { launch: true, timeoutMs: 12000 });
       return { ok: true };
     case 'syncSettings':
       await hello(false, true);

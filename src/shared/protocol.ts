@@ -6,11 +6,14 @@
  * returns the app's JSON reply with the same `id`.
  *
  * App replies: `{ ok: true, ... }` or `{ ok: false, error: { code, message } }`.
- * See extension/README.md for the authoritative description.
+ * See PROTOCOL.md for the authoritative description.
  */
 
 export const PROTOCOL_VERSION = 1;
-export const NATIVE_HOST_NAME = 'dev.prism.host';
+export const NATIVE_HOST_NAME = 'io.github.sxdot.crazy_diamond';
+
+/** The app's name in its replies. Anything else that answers is not Crazy Diamond. */
+export const APP_NAME = 'Crazy Diamond';
 
 export type BrowserName = 'chrome' | 'edge' | 'brave' | 'opera' | 'vivaldi' | 'chromium' | 'firefox';
 export type BypassKey = 'alt' | 'shift' | 'ctrl' | 'meta' | 'none';

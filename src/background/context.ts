@@ -60,7 +60,7 @@ export async function cookieHeaderFor(url: string, incognito: boolean, sent?: st
     const stored = await api.cookies.getAll(details);
     fromStore = buildCookieHeader(capture ? storeCookiesToAdd(stored, url, sent, capture.initiator) : stored);
   } catch (e) {
-    console.debug('[prism] cookies.getAll failed', e);
+    console.debug('[crazy-diamond] cookies.getAll failed', e);
   }
   return mergeCookieHeaders(sent, fromStore);
 }

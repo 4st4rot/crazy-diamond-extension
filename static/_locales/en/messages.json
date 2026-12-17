@@ -1,12 +1,12 @@
 {
   "extensionName": {
-    "message": "Prism Download Manager"
+    "message": "Crazy Diamond Download Manager"
   },
   "extensionDescription": {
-    "message": "Hand downloads, videos and links to the Prism download manager."
+    "message": "Hand downloads, videos and links to the Crazy Diamond download manager."
   },
   "extensionOptions": {
-    "message": "Prism — Extension options"
+    "message": "Crazy Diamond — Extension options"
   },
   "downloadManager": {
     "message": "Download manager"
@@ -24,13 +24,13 @@
     "message": "Browser integration isn’t installed"
   },
   "prismUnreachable": {
-    "message": "Prism isn’t reachable"
+    "message": "Crazy Diamond isn’t running"
   },
   "repairHint": {
-    "message": "Fix: open Prism › Settings › Browser integration and click Repair."
+    "message": "Open Crazy Diamond › Settings › Browser and click Connect browsers."
   },
   "startOrRepairHint": {
-    "message": "Start Prism, or open Prism › Settings › Browser integration › Repair. Downloads stay in the browser meanwhile."
+    "message": "Start it to send downloads there. They stay in the browser meanwhile."
   },
   "details": {
     "message": "Details: $value1$",
@@ -41,7 +41,7 @@
     }
   },
   "startPrism": {
-    "message": "Start Prism"
+    "message": "Start Crazy Diamond"
   },
   "retry": {
     "message": "Retry"
@@ -56,7 +56,7 @@
     "message": "Paused — the browser downloads files itself"
   },
   "matchingOpenInPrism": {
-    "message": "Matching files open in Prism"
+    "message": "Matching files open in Crazy Diamond"
   },
   "pauseCapture": {
     "message": "Pause capture"
@@ -83,19 +83,19 @@
     "message": "All videos"
   },
   "openPrism": {
-    "message": "Open Prism"
+    "message": "Open Crazy Diamond"
   },
   "options": {
     "message": "Options"
   },
   "sentToPrism": {
-    "message": "Sent to Prism"
+    "message": "Sent to Crazy Diamond"
   },
   "sentOne": {
-    "message": "Sent 1 item to Prism"
+    "message": "Sent 1 item to Crazy Diamond"
   },
   "sentMany": {
-    "message": "Sent $value1$ items to Prism",
+    "message": "Sent $value1$ items to Crazy Diamond",
     "placeholders": {
       "value1": {
         "content": "$1"
@@ -109,19 +109,19 @@
     "message": "Something went wrong"
   },
   "extensionRestarting": {
-    "message": "Prism extension is restarting — try again"
+    "message": "Crazy Diamond extension is restarting — try again"
   },
   "browserIntegration": {
-    "message": "Prism browser integration"
+    "message": "Crazy Diamond browser integration"
   },
   "settingsFollowApp": {
-    "message": "Settings follow the Prism app."
+    "message": "Settings follow the Crazy Diamond app."
   },
   "syncFromPrism": {
-    "message": "Sync from Prism"
+    "message": "Sync from Crazy Diamond"
   },
   "captureHint": {
-    "message": "Hand matching browser downloads to Prism."
+    "message": "Hand matching browser downloads to Crazy Diamond."
   },
   "showVideoButton": {
     "message": "Show “Download” button on videos"
@@ -133,7 +133,7 @@
     "message": "Small button"
   },
   "smallButtonHint": {
-    "message": "Just a round Prism icon, to cover less of the video."
+    "message": "Just a round Crazy Diamond icon, to cover less of the video."
   },
   "bypassKey": {
     "message": "Bypass key"
@@ -196,7 +196,7 @@
     }
   },
   "videoSites": {
-    "message": "Sites resolved by Prism (quality picker)"
+    "message": "Sites resolved by Crazy Diamond (quality picker)"
   },
   "videoSitesHint": {
     "message": "On these sites the video button asks the app for available formats."
@@ -208,7 +208,7 @@
     "message": "Save"
   },
   "localOverridesApp": {
-    "message": "Settings follow the Prism app$value1$. Saving here overrides them locally.",
+    "message": "Settings follow the Crazy Diamond app$value1$. Saving here overrides them locally.",
     "placeholders": {
       "value1": {
         "content": "$1"
@@ -216,7 +216,7 @@
     }
   },
   "usingLocalSettings": {
-    "message": "Using local settings. “Sync from Prism” goes back to the app’s settings."
+    "message": "Using local settings. “Sync from Crazy Diamond” goes back to the app’s settings."
   },
   "saved": {
     "message": "Saved."
@@ -228,13 +228,13 @@
     "message": "Defaults restored — click Save to keep them."
   },
   "askingPrism": {
-    "message": "Asking Prism…"
+    "message": "Asking Crazy Diamond…"
   },
   "settingsSynced": {
-    "message": "Settings synced from Prism."
+    "message": "Settings synced from Crazy Diamond."
   },
   "syncFailed": {
-    "message": "Couldn’t reach Prism: $value1$. Is the app running?",
+    "message": "Couldn’t reach Crazy Diamond: $value1$. Is the app running?",
     "placeholders": {
       "value1": {
         "content": "$1"
@@ -245,28 +245,28 @@
     "message": "no answer"
   },
   "downloadWithPrism": {
-    "message": "Download with Prism"
+    "message": "Download with Crazy Diamond"
   },
   "downloadSelectionWithPrism": {
-    "message": "Download selection links with Prism"
+    "message": "Download selection links with Crazy Diamond"
   },
   "downloadAllLinksWithPrism": {
-    "message": "Download all links with Prism"
+    "message": "Download all links with Crazy Diamond"
   },
   "downloadAllImagesWithPrism": {
-    "message": "Download all images with Prism"
+    "message": "Download all images with Crazy Diamond"
   },
   "downloadAllVideosWithPrism": {
-    "message": "Download all videos with Prism"
+    "message": "Download all videos with Crazy Diamond"
   },
   "downloadThisVideo": {
-    "message": "Download this video with Prism"
+    "message": "Download this video with Crazy Diamond"
   },
   "hidePrismForVideo": {
-    "message": "Hide Prism for this video"
+    "message": "Hide Crazy Diamond for this video"
   },
   "hidePrismUntilReload": {
-    "message": "Hide Prism for this video until the page is reloaded"
+    "message": "Hide Crazy Diamond for this video until the page is reloaded"
   },
   "findingQualities": {
     "message": "Finding qualities…"
@@ -281,7 +281,7 @@
     "message": "Detected"
   },
   "overlayRestarting": {
-    "message": "Prism extension is restarting — try again in a moment."
+    "message": "Crazy Diamond extension is restarting — try again in a moment."
   },
   "thisVideo": {
     "message": "This video"
@@ -311,13 +311,13 @@
     "message": "Sending…"
   },
   "prismUnavailable": {
-    "message": "Prism unavailable"
+    "message": "Crazy Diamond unavailable"
   },
   "failed": {
     "message": "Failed"
   },
   "couldNotReachPrism": {
-    "message": "Could not reach Prism"
+    "message": "Could not reach Crazy Diamond"
   },
   "badgeUnreachable": {
     "message": "not reachable"
@@ -334,31 +334,31 @@
     }
   },
   "videoIntegrationMissing": {
-    "message": "Browser integration is not installed — open Prism › Settings › Browser integration."
+    "message": "Crazy Diamond isn’t connected to this browser. Open Crazy Diamond › Settings › Browser and click Connect browsers."
   },
   "videoPrismNotRunning": {
-    "message": "Prism isn't running — showing streams found on this page."
+    "message": "Crazy Diamond isn't running — showing streams found on this page."
   },
   "videoProbeTimeout": {
-    "message": "Prism took too long to read this page — showing streams found on this page."
+    "message": "Crazy Diamond took too long to read this page — showing streams found on this page."
   },
   "videoCookiesFailed": {
-    "message": "Prism couldn't read your browser's cookies (Settings › Video & streams › Cookies from browser) — showing streams found on this page."
+    "message": "Crazy Diamond couldn't read your browser's cookies (Settings › Video & streams › Cookies from browser) — showing streams found on this page."
   },
   "videoLoginRequired": {
     "message": "This video needs you to be signed in: sign in to the site in this browser and try again."
   },
   "videoFormatsFailed": {
-    "message": "Prism couldn't get this video's formats — showing streams found on this page (some may be video or audio only)."
+    "message": "Crazy Diamond couldn't get this video's formats — showing streams found on this page (some may be video or audio only)."
   },
   "videoSiteExcluded": {
-    "message": "Prism is off on this site (Never capture on these sites)."
+    "message": "Crazy Diamond is off on this site (Never capture on these sites)."
   },
   "videoNoFormats": {
-    "message": "Prism found no downloadable formats on this page."
+    "message": "Crazy Diamond found no downloadable formats on this page."
   },
   "videoDeclined": {
-    "message": "Prism declined the video"
+    "message": "Crazy Diamond declined the video"
   },
   "mediaGone": {
     "message": "media item is gone (page navigated?)"
@@ -371,5 +371,32 @@
   },
   "quality": {
     "message": "Quality"
+  },
+  "startsByItselfHint": {
+    "message": "It starts by itself when you send it a download. You can also start it now."
+  },
+  "autoStart": {
+    "message": "Start automatically"
+  },
+  "autoStartOn": {
+    "message": "Opens Crazy Diamond when a download needs it"
+  },
+  "autoStartOff": {
+    "message": "Downloads stay in the browser while it’s closed"
+  },
+  "autoStartLong": {
+    "message": "Start Crazy Diamond when it isn’t running"
+  },
+  "autoStartHint": {
+    "message": "When you send it a download, it opens in the tray and takes it. Off: downloads stay in the browser until you start the app yourself."
+  },
+  "appConnection": {
+    "message": "Crazy Diamond app"
+  },
+  "notRunning": {
+    "message": "Not running"
+  },
+  "starting": {
+    "message": "Starting…"
   }
 }

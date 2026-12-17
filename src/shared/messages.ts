@@ -45,6 +45,8 @@ export type InternalMessage =
   | { kind: 'clearMedia'; tabId: number }
   | { kind: 'collect'; tabId: number; mode: BatchKind; frameId?: number }
   | { kind: 'setPaused'; paused: boolean }
+  /** Whether a download or menu action may start Crazy Diamond when it isn't running. */
+  | { kind: 'setAutoStart'; autoStart: boolean }
   | { kind: 'openApp'; page?: 'main' | 'browserIntegration' | 'settings' }
   | { kind: 'syncSettings' }
   | { kind: 'saveSettings'; settings: unknown };

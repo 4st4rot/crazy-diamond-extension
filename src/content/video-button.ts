@@ -5,7 +5,7 @@ import { t } from '../shared/i18n';
  * video sites, sniffed streams elsewhere.
  */
 import { sendInternal } from '../shared/api';
-import { icons, prismMark } from '../shared/icons';
+import { icons, diamondMark } from '../shared/icons';
 import { type ElementSource, elementSources, linkedinCommentaryPath, linkedinPostPath, postUrl } from '../shared/media';
 import { isVideoSite } from '../shared/rules';
 import type { ActionResult, VideoOption, VideoOptionsResult } from '../shared/messages';
@@ -270,7 +270,7 @@ export class VideoButton {
   private ensureHost(): void {
     if (this.host) return;
     const host = document.createElement('div');
-    host.setAttribute('data-prism-video-button', '');
+    host.setAttribute('data-crazy-diamond-video-button', '');
     const st = host.style;
     st.setProperty('all', 'initial', 'important');
     st.setProperty('position', 'fixed', 'important');
@@ -296,7 +296,7 @@ export class VideoButton {
     this.wrap.innerHTML = `
       <div class="controls">
         <button class="pill glass" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="${t('downloadThisVideo')}" title="${t('downloadThisVideo')}">
-          ${prismMark(18)}<span class="label">${t('download')}</span><span class="chev">${icons.chevronDown(14)}</span>
+          ${diamondMark(18)}<span class="label">${t('download')}</span><span class="chev">${icons.chevronDown(14)}</span>
         </button>
         <button class="dismiss glass" type="button" aria-label="${t('hidePrismForVideo')}" title="${t('hidePrismUntilReload')}">
           ${icons.close(16)}
@@ -582,7 +582,7 @@ export class VideoButton {
   }
 
   private renderMenu(title: string, key: string, res: VideoOptionsResult | undefined): void {
-    const head = `<div class="head">${prismMark(16)}<span class="t">${esc(res?.title || title)}</span><span class="src">${res?.source === 'probe' ? 'Prism' : t('detected')}</span></div>`;
+    const head = `<div class="head">${diamondMark(16)}<span class="t">${esc(res?.title || title)}</span><span class="src">${res?.source === 'probe' ? 'Crazy Diamond' : t('detected')}</span></div>`;
     if (!res) {
       this.menu.innerHTML = `${head}<div class="note">${t('overlayRestarting')}</div>`;
       return;

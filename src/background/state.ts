@@ -86,6 +86,7 @@ export function markFailure(err: NativeError): void {
     case 'host_exited':
     case 'disconnected':
     case 'unauthorized':
+    case 'wrong_app':
       state = 'app_down';
       break;
     default:

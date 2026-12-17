@@ -75,7 +75,7 @@ function noticeFor(err: NativeError): string {
       return err.message;
     default:
       // yt-dlp's own text is long and technical ("please report this issue…"): console only.
-      console.debug('[prism] probeVideo failed:', err.message);
+      console.debug('[crazy-diamond] probeVideo failed:', err.message);
       if (/couldn't read the cookies/i.test(err.message)) {
         return t('videoCookiesFailed');
       }

@@ -19,8 +19,8 @@ import { startSite } from './site.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const shots = join(here, 'artifacts');
 const extDir = resolve(here, '..', 'build', 'chromium');
-const repo = resolve(here, '..', '..');
-const EXPECTED_ID = 'mmcdeiglkbfbicdjboocmhehodogilfl';
+const repo = resolve(here, '..', '..', 'crazy-diamond');
+const EXPECTED_ID = 'bnolndildobihgbpjfdmddgjnpfainhp';
 const hostExe =
   process.env.PRISM_HOST_EXE ??
   [join(repo, 'target', 'release', 'prism-native-host.exe'), join(repo, 'target', 'release', 'prism-native-host'), join(repo, 'target', 'debug', 'prism-native-host.exe'), join(repo, 'target', 'debug', 'prism-native-host')].find(existsSync);
@@ -65,7 +65,7 @@ async function until(fn, timeoutMs = 5000, what = 'condition') {
 }
 
 // ---- registry backup/restore (Windows) -----------------------------------------
-const REG_KEYS = { chromium: 'HKCU\\Software\\Chromium\\NativeMessagingHosts\\dev.prism.host', chrome: 'HKCU\\Software\\Google\\Chrome\\NativeMessagingHosts\\dev.prism.host' };
+const REG_KEYS = { chromium: 'HKCU\\Software\\Chromium\\NativeMessagingHosts\\io.github.sxdot.crazy_diamond', chrome: 'HKCU\\Software\\Google\\Chrome\\NativeMessagingHosts\\io.github.sxdot.crazy_diamond' };
 function regRead(key) {
   try {
     const out = execFileSync('reg', ['query', key, '/ve'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
@@ -255,13 +255,13 @@ try {
     const box = await page.locator('#vid').boundingBox();
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
     await page.mouse.move(box.x + box.width / 2 + 10, box.y + box.height / 2 + 5);
-    const pill = page.locator('[data-prism-video-button] .pill');
+    const pill = page.locator('[data-crazy-diamond-video-button] .pill');
     await pill.waitFor({ state: 'visible', timeout: 3000 });
     const pillBox = await pill.boundingBox();
     assert.ok(pillBox.x + pillBox.width <= box.x + box.width + 1, 'pill should align to the right edge of the video');
     const since = Date.now();
     await pill.click();
-    const item = page.locator('[data-prism-video-button] .item').first();
+    const item = page.locator('[data-crazy-diamond-video-button] .item').first();
     await item.waitFor({ state: 'visible', timeout: 3000 });
     const label = await item.locator('.l').textContent();
     await page.screenshot({ path: join(shots, 'video-button-menu.png'), clip: { x: box.x - 20, y: Math.max(0, box.y - 70), width: box.width + 40, height: box.height + 90 } });
@@ -273,7 +273,7 @@ try {
     assert.equal(msg.streams[0].kind, 'direct');
     assert.equal(msg.streams[0].size, 300 * 1024);
     assert.match(msg.cookies, /session=abc123/);
-    await page.locator('[data-prism-video-button] .pill.done').waitFor({ timeout: 2000 });
+    await page.locator('[data-crazy-diamond-video-button] .pill.done').waitFor({ timeout: 2000 });
     return `menu item "${label}"`;
   });
 
@@ -283,12 +283,12 @@ try {
     const box = await page.locator('#vid').boundingBox();
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
     await page.mouse.move(box.x + box.width / 2 + 10, box.y + box.height / 2 + 5);
-    const pill = page.locator('[data-prism-video-button] .pill');
+    const pill = page.locator('[data-crazy-diamond-video-button] .pill');
     await pill.waitFor({ state: 'visible', timeout: 3000 });
     let since = Date.now();
     // What a hostile page can do: reach into the open shadow root and click from script.
     const expanded = await page.evaluate(async () => {
-      const root = document.querySelector('[data-prism-video-button]').shadowRoot;
+      const root = document.querySelector('[data-crazy-diamond-video-button]').shadowRoot;
       root.querySelector('.pill').click();
       await new Promise((r) => setTimeout(r, 900));
       return root.querySelector('.pill').getAttribute('aria-expanded');
@@ -296,11 +296,11 @@ try {
     assert.notEqual(expanded, 'true', 'a synthetic click opened the menu');
     // The user opens the menu; the page then clicks a format from script.
     await pill.click();
-    const items = page.locator('[data-prism-video-button] .item');
+    const items = page.locator('[data-crazy-diamond-video-button] .item');
     await items.first().waitFor({ state: 'visible', timeout: 4000 });
     since = Date.now();
     await page.evaluate(() => {
-      for (const b of document.querySelector('[data-prism-video-button]').shadowRoot.querySelectorAll('.item')) b.click();
+      for (const b of document.querySelector('[data-crazy-diamond-video-button]').shadowRoot.querySelectorAll('.item')) b.click();
     });
     await sleep(1000);
     assert.ok(!mock.messages.some((m) => m.receivedAt >= since && (m.msg.type === 'video' || m.msg.type === 'probeVideo')), 'a synthetic click on a format reached the app');
@@ -323,12 +323,12 @@ try {
       const box = await feed.locator('#post').boundingBox();
       await feed.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
       await feed.mouse.move(box.x + box.width / 2 + 10, box.y + box.height / 2 + 5);
-      const pill = feed.locator('[data-prism-video-button] .pill');
+      const pill = feed.locator('[data-crazy-diamond-video-button] .pill');
       await pill.waitFor({ state: 'visible', timeout: 3000 });
       await pill.click();
-      const items = feed.locator('[data-prism-video-button] .item');
+      const items = feed.locator('[data-crazy-diamond-video-button] .item');
       await items.first().waitFor({ state: 'visible', timeout: 3000 });
-      const menu = await feed.locator('[data-prism-video-button] .menu > *').evaluateAll((els) => els.map((e) => `${e.className}: ${e.textContent.trim()}`));
+      const menu = await feed.locator('[data-crazy-diamond-video-button] .menu > *').evaluateAll((els) => els.map((e) => `${e.className}: ${e.textContent.trim()}`));
       await feed.screenshot({ path: join(shots, 'video-button-feed.png'), clip: { x: box.x - 20, y: Math.max(0, box.y - 70), width: box.width + 40, height: box.height + 140 } });
       const groups = menu.filter((l) => l.startsWith('group:'));
       assert.equal(groups[0], 'group: This video', `menu: ${menu.join(' | ')}`);
@@ -366,13 +366,13 @@ try {
         const since = Date.now();
         await hp.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
         await hp.mouse.move(box.x + box.width / 2 + 10, box.y + box.height / 2 + 5);
-        const pill = hp.locator('[data-prism-video-button] .pill');
+        const pill = hp.locator('[data-crazy-diamond-video-button] .pill');
         await pill.waitFor({ state: 'visible', timeout: 3000 });
         const clicked = Date.now();
         await pill.click();
-        await hp.locator('[data-prism-video-button] .item').first().waitFor({ state: 'visible', timeout: 8000 });
+        await hp.locator('[data-crazy-diamond-video-button] .item').first().waitFor({ state: 'visible', timeout: 8000 });
         const waited = Date.now() - clicked;
-        const labels = await hp.locator('[data-prism-video-button] .item .l').allTextContents();
+        const labels = await hp.locator('[data-crazy-diamond-video-button] .item .l').allTextContents();
         return { since, waited, labels };
       };
 
@@ -386,7 +386,7 @@ try {
       assert.match(probe.cookies, /(^|; )strictsess=s1(;|$)/, `the site's own manifest lost the Strict cookie: ${probe.cookies}`);
       await hp.screenshot({ path: join(shots, 'video-button-hls.png') });
       const since = Date.now();
-      await hp.locator('[data-prism-video-button] .item', { hasText: '720p' }).click();
+      await hp.locator('[data-crazy-diamond-video-button] .item', { hasText: '720p' }).click();
       const { msg } = await mock.waitFor((m) => m.type === 'video', 3000, { since });
       assert.equal(msg.streams.length, 1);
       assert.equal(msg.streams[0].url, master);
@@ -420,15 +420,15 @@ try {
     const box = await page.locator('#vid').boundingBox();
     await page.mouse.move(box.x + 100, box.y + 100);
     await page.mouse.move(box.x + 120, box.y + 110);
-    const pill = page.locator('[data-prism-video-button] .pill');
+    const pill = page.locator('[data-crazy-diamond-video-button] .pill');
     await pill.waitFor({ state: 'visible', timeout: 3000 });
     const since = Date.now();
     await pill.click();
     const { msg: probe } = await mock.waitFor((m) => m.type === 'probeVideo', 3000, { since });
     assert.equal(probe.pageUrl, `${site.origin}/`);
-    const item = page.locator('[data-prism-video-button] .item', { hasText: '1080p' });
+    const item = page.locator('[data-crazy-diamond-video-button] .item', { hasText: '1080p' });
     await item.waitFor({ state: 'visible', timeout: 3000 });
-    const labels = await page.locator('[data-prism-video-button] .item .l').allTextContents();
+    const labels = await page.locator('[data-crazy-diamond-video-button] .item .l').allTextContents();
     await page.screenshot({ path: join(shots, 'video-button-formats.png'), clip: { x: box.x - 20, y: Math.max(0, box.y - 70), width: box.width + 40, height: box.height + 90 } });
     await item.click();
     const { msg } = await mock.waitFor((m) => m.type === 'video' && m.formatId, 3000, { since });
@@ -446,7 +446,7 @@ try {
   // reads its pages ahead (no probeVideo), the menu lists the hovered video's own sources and the
   // pick sends that file. Which post a card belongs to is covered by the linkedin* unit tests.
   const pickOnLinkedIn = async (p, since) => {
-    const item = p.locator('[data-prism-video-button] .item').first();
+    const item = p.locator('[data-crazy-diamond-video-button] .item').first();
     await item.waitFor({ state: 'visible', timeout: 3000 });
     await item.click();
     const { msg } = await mock.waitFor((m) => m.type === 'video', 3000, { since });
@@ -467,13 +467,13 @@ try {
       const box = await tl.locator('#t2').boundingBox();
       await tl.mouse.move(box.x + 100, box.y + 100);
       await tl.mouse.move(box.x + 120, box.y + 110);
-      const pill = tl.locator('[data-prism-video-button] .pill');
+      const pill = tl.locator('[data-crazy-diamond-video-button] .pill');
       await pill.waitFor({ state: 'visible', timeout: 3000 });
       const since = Date.now();
       await pill.click();
       const { msg: probe } = await mock.waitFor((m) => m.type === 'probeVideo', 3000, { since });
       assert.equal(probe.pageUrl, `${site.origin}/bob/status/222`);
-      const item = tl.locator('[data-prism-video-button] .item', { hasText: '720p' });
+      const item = tl.locator('[data-crazy-diamond-video-button] .item', { hasText: '720p' });
       await item.waitFor({ state: 'visible', timeout: 3000 });
       await item.click();
       const { msg } = await mock.waitFor((m) => m.type === 'video' && m.formatId, 3000, { since });
@@ -497,7 +497,7 @@ try {
         const b = await p.locator(sel).boundingBox();
         await p.mouse.move(b.x + 100, b.y + 100);
         await p.mouse.move(b.x + 120, b.y + 110);
-        const pl = p.locator('[data-prism-video-button] .pill');
+        const pl = p.locator('[data-crazy-diamond-video-button] .pill');
         await pl.waitFor({ state: 'visible', timeout: 3000 });
         const t = Date.now();
         await pl.click();
@@ -530,7 +530,7 @@ try {
         const t = Date.now();
         await li.mouse.move(b.x + 100, b.y + 100);
         await li.mouse.move(b.x + 120, b.y + 110);
-        const pl = li.locator('[data-prism-video-button] .pill');
+        const pl = li.locator('[data-crazy-diamond-video-button] .pill');
         await pl.waitFor({ state: 'visible', timeout: 3000 });
         await pl.click();
         fromCards.push(await pickOnLinkedIn(li, t));
@@ -545,14 +545,14 @@ try {
       const sb = await slow.locator('#t4').boundingBox();
       await slow.mouse.move(sb.x + 100, sb.y + 100);
       await slow.mouse.move(sb.x + 120, sb.y + 110);
-      const sp = slow.locator('[data-prism-video-button] .pill');
+      const sp = slow.locator('[data-crazy-diamond-video-button] .pill');
       await sp.waitFor({ state: 'visible', timeout: 3000 });
       const t0 = Date.now();
       await sp.click();
-      const bestItem = slow.locator('[data-prism-video-button] .item[data-id="best"]');
+      const bestItem = slow.locator('[data-crazy-diamond-video-button] .item[data-id="best"]');
       await bestItem.waitFor({ state: 'visible', timeout: 1000 });
       const shownAfter = Date.now() - t0;
-      const loading = await slow.locator('[data-prism-video-button] .loading').count();
+      const loading = await slow.locator('[data-crazy-diamond-video-button] .loading').count();
       await bestItem.click();
       const { msg: bestMsg } = await mock.waitFor((m) => m.type === 'video' && m.formatId === 'best', 3000, { since: t0 });
       assert.equal(bestMsg.pageUrl, `${site.origin}/carol/status/333`);
@@ -582,7 +582,7 @@ try {
           return tab.id;
         }, [site.origin, src, id]);
       await click();
-      const items = bp.locator('[data-prism-video-button] .item');
+      const items = bp.locator('[data-crazy-diamond-video-button] .item');
       await items.first().waitFor({ state: 'visible', timeout: 3000 });
       const labels = await items.locator('.d').allTextContents();
       assert.ok(labels.includes('clip.mp4'), `menu: ${labels.join(' | ')}`);

@@ -2,19 +2,34 @@
 
 let gradSeq = 0;
 
-/** The Prism mark: a glass prism splitting a white ray into a spectrum. */
-export function prismMark(size = 18): string {
-  const g = `prism-g${++gradSeq}`;
-  return `<svg class="prism-mark" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-<defs><linearGradient id="${g}" x1="5" y1="4" x2="19" y2="19" gradientUnits="userSpaceOnUse">
-<stop offset="0" stop-color="#bff3ff"/><stop offset=".55" stop-color="#9fb4ff"/><stop offset="1" stop-color="#c39bff"/></linearGradient></defs>
-<path d="M1.2 13.6 7.6 12.1" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>
-<path d="m15.2 10.9 7.4-3.3" stroke="#ff6b8b" stroke-width="1.5" stroke-linecap="round"/>
-<path d="m15.6 11.9 7.3-.9" stroke="#ffc65c" stroke-width="1.5" stroke-linecap="round"/>
-<path d="m16 12.9 6.9 1.6" stroke="#4fe0a3" stroke-width="1.5" stroke-linecap="round"/>
-<path d="m16.4 13.9 6.1 4" stroke="#5fa8ff" stroke-width="1.5" stroke-linecap="round"/>
-<path d="M11.6 3.2 19.4 18.6H3.8Z" fill="url(#${g})" fill-opacity=".28" stroke="url(#${g})" stroke-width="1.7" stroke-linejoin="round"/>
-<path d="M11.6 6.4 9 11.6" stroke="#fff" stroke-opacity=".55" stroke-width="1" stroke-linecap="round"/>
+/** The Crazy Diamond mark (static/icon.svg without its shadow). */
+export function diamondMark(size = 18): string {
+  const g = `cd${++gradSeq}-`;
+  return `<svg class="diamond-mark" width="${size}" height="${size}" viewBox="0 0 64 62" aria-hidden="true">
+<defs>
+  <linearGradient id="${g}tbl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f0ff"/><stop offset="1" stop-color="#bdbbff"/></linearGradient>
+  <linearGradient id="${g}cl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9d8ff"/><stop offset="1" stop-color="#a6a4ff"/></linearGradient>
+  <linearGradient id="${g}cm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3b1ff"/><stop offset="1" stop-color="#8e8cff"/></linearGradient>
+  <linearGradient id="${g}cd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8e8cff"/><stop offset="1" stop-color="#6461f2"/></linearGradient>
+  <linearGradient id="${g}pl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9b99ff"/><stop offset="1" stop-color="#5b58e6"/></linearGradient>
+  <linearGradient id="${g}pc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aeacff"/><stop offset="1" stop-color="#6c69f5"/></linearGradient>
+  <linearGradient id="${g}pd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6461f2"/><stop offset="1" stop-color="#3a37b8"/></linearGradient>
+  <linearGradient id="${g}ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cf5bb"/><stop offset="1" stop-color="#1fae6a"/></linearGradient>
+</defs>
+<path d="M3 24 L15 8 L22 24 Z" fill="url(#${g}cm)"/>
+<path d="M15 8 L32 8 L22 24 Z" fill="url(#${g}cl)"/>
+<path d="M22 24 L32 8 L42 24 Z" fill="url(#${g}tbl)"/>
+<path d="M32 8 L49 8 L42 24 Z" fill="url(#${g}cl)"/>
+<path d="M49 8 L61 24 L42 24 Z" fill="url(#${g}cd)"/>
+<path d="M3 24 L22 24 L32 58 Z" fill="url(#${g}pl)"/>
+<path d="M22 24 L42 24 L32 58 Z" fill="url(#${g}pc)"/>
+<path d="M42 24 L61 24 L32 58 Z" fill="url(#${g}pd)"/>
+<path d="M3 24 H61 M15 8 L22 24 L32 8 L42 24 L49 8 M22 24 L32 58 L42 24" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M15 8 H49 L61 24 L32 58 L3 24 Z" fill="none" stroke="#2c2a8f" stroke-opacity=".55" stroke-width="1" stroke-linejoin="round"/>
+<path d="M32 17 V40 M23 31.5 L32 40.5 L41 31.5" fill="none" stroke="#0b3a25" stroke-opacity=".85" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 17 V40 M23 31.5 L32 40.5 L41 31.5" fill="none" stroke="url(#${g}ar)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30.8 18.5 V36" fill="none" stroke="#d8ffec" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M14 3.5 L15 7 L18.5 8 L15 9 L14 12.5 L13 9 L9.5 8 L13 7 Z" fill="#ffffff"/>
 </svg>`;
 }
 
