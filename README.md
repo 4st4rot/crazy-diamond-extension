@@ -18,9 +18,10 @@ when you send it something. With it off, downloads stay in the browser until you
 
 ## Install
 
-1. Use a Crazy Diamond version newer than 1.3.3. Open it, go to **Settings › Browser** and click
+1. Use Crazy Diamond 1.3.4 or later. Open it, go to **Settings › Browser** and click
    **Connect browsers**.
-2. **Chromium browsers:** unzip `crazy-diamond-chromium.zip` into a folder that stays. On the extensions page
+2. **Chromium browsers:** unzip `crazy-diamond-chromium.zip` from the
+   [latest release](https://github.com/sxdot/crazy-diamond-extension/releases/latest) into a folder that stays. On the extensions page
    turn on **Developer mode**, click **Load unpacked** and pick that folder.
 3. **Firefox 140 or later:** open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and
    pick `crazy-diamond-firefox.zip`. Firefox removes it again when it closes: regular Firefox only keeps
